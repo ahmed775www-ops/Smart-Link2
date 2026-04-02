@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسمارت لينك | تصوير وإنتاج</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Inter', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Tajawal', 'Inter', sans-serif; background: #0a0a0a; color: #f5f5f4; overflow-x: hidden; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #78716c, #57534e); border-radius: 3px; }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #d6d3d1 0%, #a8a29e 50%, #78716c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-text-warm {
+            background: linear-gradient(135deg, #fef3c7 0%, #fcd34d 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(2deg); }
+            50% { transform: translateY(-10px) rotate(0deg); }
+            75% { transform: translateY(-25px) rotate(-2deg); }
+        }
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        @keyframes fadeScale {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-float { animation: float 8s ease-in-out infinite; }
+        .animate-morph { animation: morph 15s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+        .animate-rotate-slow { animation: rotate-slow 30s linear infinite; }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(8px);
+            transition: all 1s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        /* Slider */
+        .slider-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s cubic-bezier(0.17, 0.55, 0.55, 1), transform 1.2s cubic-bezier(0.17, 0.55, 0.55, 1);
+            transform: scale(1.05);
+        }
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .slide img, .slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Slider Dots */
+        .slider-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .slider-dot.active {
+            background: #f59e0b;
+            width: 28px;
+            border-radius: 4px;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+        }
+
+        /* Progress bar */
+        .slide-progress {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            transition: width linear;
+            border-radius: 0 2px 2px 0;
+            z-index: 10;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.17, 0.55, 0.55, 1), filter 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.6);
+        }
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 1rem;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.5s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+        .lightbox.open img {
+            transform: scale(1);
+        }
+
+        /* Social Icon */
+        .social-icon {
+            width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.4s cubic-bezier(0.17, 0.55, 0.55, 1);
+            color: #a8a29e;
+            font-size: 20px;
+        }
+        .social-icon:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+        .social-icon.facebook:hover { background: #1877f2; color: #fff; border-color: #1877f2; }
+        .social-icon.instagram:hover { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; border-color: transparent; }
+        .social-icon.twitter:hover { background: #000; color: #fff; border-color: #333; }
+        .social-icon.youtube:hover { background: #ff0000; color: #fff; border-color: #ff0000; }
+        .social-icon.tiktok:hover { background: #010101; color: #fff; border-color: #25f4ee; box-shadow: 0 0 15px rgba(37, 244, 238, 0.3); }
+        .social-icon.whatsapp:hover { background: #25d366; color: #fff; border-color: #25d366; }
+        .social-icon.snapchat:hover { background: #fffc00; color: #000; border-color: #fffc00; }
+        .social-icon.linkedin:hover { background: #0a66c2; color: #fff; border-color: #0a66c2; }
+
+        /* Card Hover */
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Nav link underline */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            border-radius: 1px;
+            transition: width 0.4s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+        .nav-link:hover { color: #f5f5f4; }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Shimmer */
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        /* Video play button */
+        .play-btn {
+            width: 72px; height: 72px;
+            border-radius: 50%;
+            background: rgba(245, 158, 11, 0.9);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 40px rgba(245, 158, 11, 0.3);
+        }
+        .play-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 60px rgba(245, 158, 11, 0.5);
+        }
+
+        /* Tag pill */
+        .tag-pill {
+            padding: 4px 14px;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Orbit */
+        .orbit-ring {
+            border: 1px solid rgba(168, 162, 158, 0.1);
+            border-radius: 50%;
+            position: absolute;
+        }
+        .orbit-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #a8a29e;
+            position: absolute;
+            box-shadow: 0 0 15px rgba(168, 162, 158, 0.5);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 0.85rem 1.5rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            z-index: 200;
+            transition: transform 0.5s cubic-bezier(0.17, 0.55, 0.55, 1), opacity 0.5s ease;
+            opacity: 0;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(30px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .mobile-menu.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .mobile-menu a {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #a8a29e;
+            transition: color 0.3s ease;
+        }
+        .mobile-menu a:hover { color: #f5f5f4; }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(168, 162, 158, 0.2), transparent);
+        }
+    </style>
+</head>
+<body class="grid-pattern">
+
+    <!-- Decorative Background -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-stone-800/20 to-stone-900/20 rounded-full blur-3xl animate-morph"></div>
+        <div class="absolute bottom-40 right-20 w-96 h-96 bg-gradient-to-br from-amber-900/10 to-stone-900/10 rounded-full blur-3xl animate-morph" style="animation-delay: -5s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-stone-800/10 to-transparent rounded-full blur-3xl animate-pulse-glow"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 py-4 px-4 lg:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass rounded-2xl px-5 py-3.5 flex items-center justify-between">
+                <!-- Logo & Name -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg" style="box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);">
+                        <span class="iconify text-white text-xl" data-icon="mdi:camera-iris"></span>
+                    </div>
+                    <div>
+                        <h1 class="text-sm font-bold text-stone-100 leading-tight">استوديو الإبداع</h1>
+                        <p class="text-xs text-stone-500 leading-tight">مصور فوتوغرافي محترف</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm text-stone-400">الرئيسية</a>
+                    <a href="#gallery" class="nav-link text-sm text-stone-400">المعرض</a>
+                    <a href="#about" class="nav-link text-sm text-stone-400">من نحن</a>
+                    <a href="#contact" class="nav-link text-sm text-stone-400">اتصل بنا</a>
+                </div>
+
+                <!-- CTA + Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-medium text-white bg-gradient-to-l from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 transition-all duration-300" style="box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);">
+                        <span class="iconify text-base" data-icon="mdi:calendar-check"></span>
+                        احجز الآن
+                    </a>
+                    <button id="menuToggle" class="md:hidden w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-stone-400 hover:text-stone-200 transition-colors">
+                        <span class="iconify text-xl" data-icon="mdi:menu" id="menuIcon"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button id="menuClose" class="absolute top-8 left-8 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-stone-400 hover:text-stone-200 transition-colors">
+            <span class="iconify text-xl" data-icon="mdi:close"></span>
+        </button>
+        <a href="#home" class="mobile-nav-link">الرئيسية</a>
+        <a href="#gallery" class="mobile-nav-link">المعرض</a>
+        <a href="#about" class="mobile-nav-link">من نحن</a>
+        <a href="#contact" class="mobile-nav-link">اتصل بنا</a>
+        <a href="#contact" class="mt-4 inline-flex items-center gap-2 px-8 py-3 rounded-xl text-base font-medium text-white bg-gradient-to-l from-amber-600 to-amber-700">
+            <span class="iconify text-lg" data-icon="mdi:calendar-check"></span>
+            احجز الآن
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- Hero / Slider Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center px-4 lg:px-6 pt-24 pb-8">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="relative rounded-3xl overflow-hidden" style="height: 75vh; min-height: 500px; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.5);">
+
+                    <!-- Slides -->
+                    <div class="slider-container" id="slider">
+                        <!-- Slide 1 - Image -->
+                        <div class="slide active" data-type="image">
+                            <img src="https://picsum.photos/seed/cinema-pro1/1400/800.jpg" alt="إعلان 1">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        </div>
+                        <!-- Slide 2 - Image -->
+                        <div class="slide" data-type="image">
+                            <img src="https://picsum.photos/seed/photo-studio2/1400/800.jpg" alt="إعلان 2">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        </div>
+                        <!-- Slide 3 - Image -->
+                        <div class="slide" data-type="image">
+                            <img src="https://picsum.photos/seed/creative-art3/1400/800.jpg" alt="إعلان 3">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        </div>
+                        <!-- Slide 4 - Image -->
+                        <div class="slide" data-type="image">
+                            <img src="https://picsum.photos/seed/portrait-pro4/1400/800.jpg" alt="إعلان 4">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        </div>
+                        <!-- Slide 5 - Image -->
+                        <div class="slide" data-type="image">
+                            <img src="https://picsum.photos/seed/wedding-photo5/1400/800.jpg" alt="إعلان 5">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        </div>
+                    </div>
+
+                    <!-- Slide Content Overlay -->
+                    <div class="absolute inset-0 z-10 flex flex-col justify-end p-6 md:p-12">
+                        <div id="slideContent" style="animation: slideIn 0.8s ease-out forwards;">
+                            <span class="tag-pill bg-amber-500/20 text-amber-300 border border-amber-500/20 mb-4 inline-block">عرض خاص</span>
+                            <h2 class="text-2xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-3" id="slideTitle">نلتقط اللحظات التي تبقى</h2>
+                            <p class="text-sm md:text-base text-stone-300 max-w-lg mb-6" id="slideDesc">تصوير احترافي يروي قصتك بأجمل الإطارات وأعلى جودة</p>
+                            <div class="flex items-center gap-4">
+                                <a href="#gallery" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-white bg-gradient-to-l from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 transition-all duration-300" style="box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);">
+                                    استعرض أعمالنا
+                                    <span class="iconify" data-icon="mdi:arrow-left"></span>
+                                </a>
+                                <button class="play-btn" id="playBtn">
+                                    <span class="iconify text-white text-2xl mr-[-2px]" data-icon="mdi:play"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slider Controls -->
+                    <div class="absolute bottom-6 left-6 md:left-12 z-20 flex items-center gap-3">
+                        <div class="flex items-center gap-2" id="sliderDots"></div>
+                        <div class="text-xs text-stone-400 mr-3 font-mono" id="slideCounter">01 / 05</div>
+                    </div>
+
+                    <!-- Nav Arrows -->
+                    <button class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-xl glass flex items-center justify-center text-stone-400 hover:text-white transition-all duration-300 hover:bg-white/10" id="prevSlide">
+                        <span class="iconify text-xl" data-icon="mdi:chevron-right"></span>
+                    </button>
+                    <button class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-xl glass flex items-center justify-center text-stone-400 hover:text-white transition-all duration-300 hover:bg-white/10" id="nextSlide">
+                        <span class="iconify text-xl" data-icon="mdi:chevron-left"></span>
+                    </button>
+
+                    <!-- Progress Bar -->
+                    <div class="slide-progress" id="slideProgress" style="width: 0%;"></div>
+
+                    <!-- Ad Badge -->
+                    <div class="absolute top-6 right-6 z-20 flex items-center gap-2">
+                        <div class="glass rounded-lg px-3 py-1.5 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                            <span class="text-xs text-stone-300 font-medium">إعلان</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <section class="py-12 px-4 lg:px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass rounded-2xl p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text-warm mb-1" data-count="1250">0</div>
+                        <div class="text-xs text-stone-500 font-medium">صورة احترافية</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text-warm mb-1" data-count="380">0</div>
+                        <div class="text-xs text-stone-500 font-medium">عميل سعيد</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text-warm mb-1" data-count="85">0</div>
+                        <div class="text-xs text-stone-500 font-medium">مشروع مكتمل</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text-warm mb-1" data-count="12">0</div>
+                        <div class="text-xs text-stone-500 font-medium">سنة خبرة</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-20 px-4 lg:px-6">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-14 reveal">
+                    <span class="tag-pill bg-white/5 text-stone-400 border border-white/10 mb-4 inline-block">معرض الأعمال</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-stone-100 leading-tight mb-4">
+                        لحظات <span class="gradient-text-warm">استثنائية</span>
+                    </h2>
+                    <p class="text-sm md:text-base text-stone-500 max-w-xl mx-auto leading-relaxed">
+                        مجموعة مختارة من أفضل أعمالنا في التصوير الفوتوغرافي والإنتاج البصري
+                    </p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 mb-10 reveal" style="transition-delay: 0.1s;">
+                    <button class="filter-btn active px-5 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-amber-500/20 text-amber-300 border border-amber-500/20" data-filter="all">الكل</button>
+                    <button class="filter-btn px-5 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-white/5 text-stone-400 border border-white/5 hover:bg-white/10" data-filter="portrait">بورتريه</button>
+                    <button class="filter-btn px-5 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-white/5 text-stone-400 border border-white/5 hover:bg-white/10" data-filter="nature">طبيعة</button>
+                    <button class="filter-btn px-5 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-white/5 text-stone-400 border border-white/5 hover:bg-white/10" data-filter="event">فعاليات</button>
+                    <button class="filter-btn px-5 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-white/5 text-stone-400 border border-white/5 hover:bg-white/10" data-filter="product">منتجات</button>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4" id="galleryGrid">
+                    <!-- Row 1 -->
+                    <div class="gallery-item reveal" data-category="portrait" style="transition-delay: 0.05s;">
+                        <img src="https://picsum.photos/seed/portrait-101/600/600.jpg" alt="بورتريه" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">بورتريه احترافي</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="nature" style="transition-delay: 0.1s;">
+                        <img src="https://picsum.photos/seed/nature-202/600/600.jpg" alt="طبيعة" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">منظر طبيعي</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="event" style="transition-delay: 0.15s;">
+                        <img src="https://picsum.photos/seed/event-303/600/600.jpg" alt="فعالية" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">تغطية فعالية</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="product" style="transition-delay: 0.2s;">
+                        <img src="https://picsum.photos/seed/product-404/600/600.jpg" alt="منتج" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">تصوير منتجات</span>
+                        </div>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="gallery-item reveal" data-category="event" style="transition-delay: 0.1s;">
+                        <img src="https://picsum.photos/seed/event-505/600/600.jpg" alt="فعالية" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">حفل زفاف</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="portrait" style="transition-delay: 0.15s;">
+                        <img src="https://picsum.photos/seed/portrait-606/600/600.jpg" alt="بورتريه" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">صورة شخصية</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="nature" style="transition-delay: 0.2s;">
+                        <img src="https://picsum.photos/seed/nature-707/600/600.jpg" alt="طبيعة" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">غروب الشمس</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="product" style="transition-delay: 0.25s;">
+                        <img src="https://picsum.photos/seed/product-808/600/600.jpg" alt="منتج" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">إعلان تجاري</span>
+                        </div>
+                    </div>
+                    <!-- Row 3 -->
+                    <div class="gallery-item reveal" data-category="portrait" style="transition-delay: 0.15s;">
+                        <img src="https://picsum.photos/seed/portrait-909/600/600.jpg" alt="بورتريه" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">بورتريه فني</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="event" style="transition-delay: 0.2s;">
+                        <img src="https://picsum.photos/seed/event-1010/600/600.jpg" alt="فعالية" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">مؤتمر</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="nature" style="transition-delay: 0.25s;">
+                        <img src="https://picsum.photos/seed/nature-1111/600/600.jpg" alt="طبيعة" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">تصوير خارجي</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="product" style="transition-delay: 0.3s;">
+                        <img src="https://picsum.photos/seed/product-1212/600/600.jpg" alt="منتج" loading="lazy">
+                        <div class="overlay">
+                            <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                            <span class="text-white text-xs font-medium">تصوير الأزياء</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More -->
+                <div class="text-center mt-10 reveal">
+                    <button id="loadMore" class="inline-flex items-center gap-2 px-8 py-3 rounded-xl text-sm font-medium text-stone-300 bg-white/5 border border-white/10 hover:bg-white/10 hover:text-white transition-all duration-300">
+                        <span class="iconify" data-icon="mdi:plus-circle-outline"></span>
+                        عرض المزيد
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider max-w-7xl mx-auto"></div>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4 lg:px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <!-- Image Side -->
+                    <div class="lg:col-span-5 reveal">
+                        <div class="relative">
+                            <div class="rounded-3xl overflow-hidden" style="box-shadow: 0 30px 60px -15px rgba(0,0,0,0.4);">
+                                <img src="https://picsum.photos/seed/photographer-self/600/750.jpg" alt="المصور" class="w-full h-auto object-cover" loading="lazy">
+                            </div>
+                            <!-- Floating Card -->
+                            <div class="absolute -bottom-6 -left-6 glass rounded-2xl p-4 animate-float" style="animation-delay: -2s;">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center">
+                                        <span class="iconify text-white text-xl" data-icon="mdi:award"></span>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-stone-100">+12 سنة</div>
+                                        <div class="text-xs text-stone-500">خبرة في التصوير</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Decorative -->
+                            <div class="absolute -top-4 -right-4 w-24 h-24 border-2 border-amber-500/20 rounded-2xl animate-morph"></div>
+                        </div>
+                    </div>
+
+                    <!-- Content Side -->
+                    <div class="lg:col-span-7">
+                        <div class="reveal" style="transition-delay: 0.1s;">
+                            <span class="tag-pill bg-white/5 text-stone-400 border border-white/10 mb-4 inline-block">من نحن</span>
+                            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-stone-100 leading-tight mb-6">
+                                شغفنا هو <span class="gradient-text-warm">تحويل اللحظات</span> إلى ذكريات خالدة
+                            </h2>
+                        </div>
+                        <div class="reveal" style="transition-delay: 0.2s;">
+                            <p class="text-sm md:text-base text-stone-400 leading-relaxed mb-6">
+                                نحن فريق متخصص في التصوير الفوتوغرافي والإنتاج البصري، نجمع بين الفن والتقنية لنقدم لك صورًا وفيديوهات تتجاوز توقعاتك. نؤمن بأن كل لحظة تستحق أن تُوثق بأفضل شكل ممكن.
+                            </p>
+                            <p class="text-sm md:text-base text-stone-500 leading-relaxed mb-8">
+                                نعمل مع العلامات التجارية والأفراد لنخلق محتوى بصري يروي قصصهم ويبرز هويتهم بطريقة فريدة ومبتكرة.
+                            </p>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            <div class="reveal glass rounded-xl p-4 flex items-start gap-3 card-hover" style="transition-delay: 0.25s;">
+                                <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                                    <span class="iconify text-amber-400 text-lg" data-icon="mdi:camera-outline"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-stone-200 mb-1">تصوير فوتوغرافي</h4>
+                                    <p class="text-xs text-stone-500 leading-relaxed">بورتريه، منتجات، طبيعة وفعاليات</p>
+                                </div>
+                            </div>
+                            <div class="reveal glass rounded-xl p-4 flex items-start gap-3 card-hover" style="transition-delay: 0.3s;">
+                                <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                                    <span class="iconify text-amber-400 text-lg" data-icon="mdi:video-outline"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-stone-200 mb-1">إنتاج فيديو</h4>
+                                    <p class="text-xs text-stone-500 leading-relaxed">إعلانات، فيديوهات مؤسسية وتوثيقية</p>
+                                </div>
+                            </div>
+                            <div class="reveal glass rounded-xl p-4 flex items-start gap-3 card-hover" style="transition-delay: 0.35s;">
+                                <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                                    <span class="iconify text-amber-400 text-lg" data-icon="mdi:palette-outline"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-stone-200 mb-1">تعديل ومونتاج</h4>
+                                    <p class="text-xs text-stone-500 leading-relaxed">معالجة احترافية بأحدث البرامج</p>
+                                </div>
+                            </div>
+                            <div class="reveal glass rounded-xl p-4 flex items-start gap-3 card-hover" style="transition-delay: 0.4s;">
+                                <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                                    <span class="iconify text-amber-400 text-lg" data-icon="mdi:drone"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-stone-200 mb-1">تصوير جوي</h4>
+                                    <p class="text-xs text-stone-500 leading-relaxed">لقطات درون مذهلة بجودة 4K</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reveal" style="transition-delay: 0.45s;">
+                            <a href="#contact" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-medium text-white bg-gradient-to-l from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 transition-all duration-300" style="box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);">
+                                تعرّف علينا أكثر
+                                <span class="iconify" data-icon="mdi:arrow-left"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider max-w-7xl mx-auto"></div>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4 lg:px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-14 reveal">
+                    <span class="tag-pill bg-white/5 text-stone-400 border border-white/10 mb-4 inline-block">تواصل معنا</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-stone-100 leading-tight mb-4">
+                        لنعمل <span class="gradient-text-warm">معًا</span>
+                    </h2>
+                    <p class="text-sm md:text-base text-stone-500 max-w-xl mx-auto leading-relaxed">
+                        نسعد بتواصلك معنا لمناقشة مشروعك القادم وتحويل أفكارك إلى واقع بصري مذهل
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7 reveal" style="transition-delay: 0.1s;">
+                        <form id="contactForm" class="glass rounded-2xl p-6 md:p-8">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="text-xs text-stone-400 font-medium mb-1.5 block">الاسم الكامل</label>
+                                    <input type="text" required placeholder="أدخل اسمك" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-stone-200 placeholder:text-stone-600 focus:outline-none focus:border-amber-500/50 focus:bg-white/[0.07] transition-all duration-300">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-stone-400 font-medium mb-1.5 block">رقم الجوال</label>
+                                    <input type="tel" required placeholder="05XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-stone-200 placeholder:text-stone-600 focus:outline-none focus:border-amber-500/50 focus:bg-white/[0.07] transition-all duration-300">
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="text-xs text-stone-400 font-medium mb-1.5 block">البريد الإلكتروني</label>
+                                <input type="email" required placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-stone-200 placeholder:text-stone-600 focus:outline-none focus:border-amber-500/50 focus:bg-white/[0.07] transition-all duration-300" dir="ltr">
+                            </div>
+                            <div class="mb-4">
+                                <label class="text-xs text-stone-400 font-medium mb-1.5 block">نوع الخدمة</label>
+                                <select required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-stone-400 focus:outline-none focus:border-amber-500/50 focus:bg-white/[0.07] transition-all duration-300 appearance-none cursor-pointer">
+                                    <option value="" disabled selected>اختر الخدمة المطلوبة</option>
+                                    <option value="photo">تصوير فوتوغرافي</option>
+                                    <option value="video">إنتاج فيديو</option>
+                                    <option value="drone">تصوير جوي</option>
+                                    <option value="editing">مونتاج وتعديل</option>
+                                    <option value="all">باقة شاملة</option>
+                                </select>
+                            </div>
+                            <div class="mb-6">
+                                <label class="text-xs text-stone-400 font-medium mb-1.5 block">رسالتك</label>
+                                <textarea required rows="4" placeholder="اكتب تفاصيل مشروعك هنا..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-stone-200 placeholder:text-stone-600 focus:outline-none focus:border-amber-500/50 focus:bg-white/[0.07] transition-all duration-300 resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-3.5 rounded-xl text-sm font-medium text-white bg-gradient-to-l from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 transition-all duration-300" style="box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);">
+                                <span class="iconify" data-icon="mdi:send"></span>
+                                إرسال الرسالة
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="reveal glass rounded-2xl p-5 flex items-center gap-4 card-hover" style="transition-delay: 0.15s;">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-amber-400 text-xl" data-icon="mdi:phone-outline"></span>
+                            </div>
+                            <div>
+                                <div class="text-xs text-stone-500 mb-0.5">اتصل بنا</div>
+                                <div class="text-sm font-semibold text-stone-200" dir="ltr">+966 55 123 4567</div>
+                            </div>
+                        </div>
+                        <div class="reveal glass rounded-2xl p-5 flex items-center gap-4 card-hover" style="transition-delay: 0.2s;">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-amber-400 text-xl" data-icon="mdi:email-outline"></span>
+                            </div>
+                            <div>
+                                <div class="text-xs text-stone-500 mb-0.5">البريد الإلكتروني</div>
+                                <div class="text-sm font-semibold text-stone-200" dir="ltr">info@creative-studio.com</div>
+                            </div>
+                        </div>
+                        <div class="reveal glass rounded-2xl p-5 flex items-center gap-4 card-hover" style="transition-delay: 0.25s;">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-amber-400 text-xl" data-icon="mdi:map-marker-outline"></span>
+                            </div>
+                            <div>
+                                <div class="text-xs text-stone-500 mb-0.5">الموقع</div>
+                                <div class="text-sm font-semibold text-stone-200">الرياض، المملكة العربية السعودية</div>
+                            </div>
+                        </div>
+                        <div class="reveal glass rounded-2xl p-5 flex items-center gap-4 card-hover" style="transition-delay: 0.3s;">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-amber-400 text-xl" data-icon="mdi:clock-outline"></span>
+                            </div>
+                            <div>
+                                <div class="text-xs text-stone-500 mb-0.5">ساعات العمل</div>
+                                <div class="text-sm font-semibold text-stone-200">السبت - الخميس: 9 ص - 10 م</div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Map Placeholder -->
+                        <div class="reveal glass rounded-2xl overflow-hidden h-40 relative" style="transition-delay: 0.35s;">
+                            <img src="https://picsum.photos/seed/map-riyadh/600/300.jpg" alt="موقعنا" class="w-full h-full object-cover opacity-30">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <span class="iconify text-amber-400 text-3xl mb-1" data-icon="mdi:map-marker"></span>
+                                    <p class="text-xs text-stone-400">الرياض، السعودية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider max-w-7xl mx-auto"></div>
+
+        <!-- Social Media Section -->
+        <section class="py-20 px-4 lg:px-6">
+            <div class="max-w-7xl mx-auto text-center">
+                <div class="reveal">
+                    <span class="tag-pill bg-white/5 text-stone-400 border border-white/10 mb-4 inline-block">تابعنا</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-stone-100 leading-tight mb-4">
+                        كن جزءًا من <span class="gradient-text-warm">عالمنا</span>
+                    </h2>
+                    <p class="text-sm text-stone-500 max-w-md mx-auto mb-10 leading-relaxed">
+                        تابعنا على منصات التواصل الاجتماعي لتشاهد أحدث أعمالنا وعروضنا
+                    </p>
+                </div>
+
+                <div class="reveal flex flex-wrap justify-center gap-4 mb-12" style="transition-delay: 0.1s;">
+                    <a href="https://facebook.com" target="_blank" rel="noopener" class="social-icon facebook" aria-label="فيسبوك">
+                        <span class="iconify" data-icon="mdi:facebook"></span>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon instagram" aria-label="إنستغرام">
+                        <span class="iconify" data-icon="mdi:instagram"></span>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener" class="social-icon twitter" aria-label="إكس (تويتر)">
+                        <span class="iconify" data-icon="ri:twitter-x-fill"></span>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" class="social-icon youtube" aria-label="يوتيوب">
+                        <span class="iconify" data-icon="mdi:youtube"></span>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-icon tiktok" aria-label="تيك توك">
+                        <span class="iconify" data-icon="ic:baseline-tiktok"></span>
+                    </a>
+                    <a href="https://wa.me/966551234567" target="_blank" rel="noopener" class="social-icon whatsapp" aria-label="واتساب">
+                        <span class="iconify" data-icon="mdi:whatsapp"></span>
+                    </a>
+                    <a href="https://snapchat.com" target="_blank" rel="noopener" class="social-icon snapchat" aria-label="سناب شات">
+                        <span class="iconify" data-icon="mdi:snapchat"></span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon linkedin" aria-label="لينكد إن">
+                        <span class="iconify" data-icon="mdi:linkedin"></span>
+                    </a>
+                </div>
+
+                <!-- Social Stats -->
+                <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4" style="transition-delay: 0.2s;">
+                    <div class="glass rounded-2xl p-4 card-hover">
+                        <span class="iconify text-pink-400 text-2xl mb-2 inline-block" data-icon="mdi:instagram"></span>
+                        <div class="text-lg font-bold text-stone-100">45K</div>
+                        <div class="text-xs text-stone-500">متابع على إنستغرام</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 card-hover">
+                        <span class="iconify text-red-400 text-2xl mb-2 inline-block" data-icon="mdi:youtube"></span>
+                        <div class="text-lg font-bold text-stone-100">12K</div>
+                        <div class="text-xs text-stone-500">مشترك على يوتيوب</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 card-hover">
+                        <span class="iconify text-blue-400 text-2xl mb-2 inline-block" data-icon="mdi:twitter"></span>
+                        <div class="text-lg font-bold text-stone-100">28K</div>
+                        <div class="text-xs text-stone-500">متابع على إكس</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 card-hover">
+                        <span class="iconify text-green-400 text-2xl mb-2 inline-block" data-icon="mdi:whatsapp"></span>
+                        <div class="text-lg font-bold text-stone-100">500+</div>
+                        <div class="text-xs text-stone-500">عميل على واتساب</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center" style="box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);">
+                            <span class="iconify text-white text-lg" data-icon="mdi:camera-iris"></span>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-stone-100">استوديو الإبداع</h3>
+                            <p class="text-xs text-stone-500">مصور فوتوغرافي محترف</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-stone-500 leading-relaxed max-w-xs">
+                        نقدم خدمات تصوير وإنتاج بصري احترافية تجمع بين الإبداع والتقنية لتحويل رؤيتك إلى واقع.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-sm font-semibold text-stone-200 mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#home" class="text-xs text-stone-500 hover:text-stone-300 transition-colors flex items-center gap-2"><span class="iconify text-xs" data-icon="mdi:chevron-left"></span>الرئيسية</a></li>
+                        <li><a href="#gallery" class="text-xs text-stone-500 hover:text-stone-300 transition-colors flex items-center gap-2"><span class="iconify text-xs" data-icon="mdi:chevron-left"></span>المعرض</a></li>
+                        <li><a href="#about" class="text-xs text-stone-500 hover:text-stone-300 transition-colors flex items-center gap-2"><span class="iconify text-xs" data-icon="mdi:chevron-left"></span>من نحن</a></li>
+                        <li><a href="#contact" class="text-xs text-stone-500 hover:text-stone-300 transition-colors flex items-center gap-2"><span class="iconify text-xs" data-icon="mdi:chevron-left"></span>اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-sm font-semibold text-stone-200 mb-4">خدماتنا</h4>
+                    <ul class="space-y-2.5">
+                        <li><span class="text-xs text-stone-500 flex items-center gap-2"><span class="iconify text-xs text-amber-500/50" data-icon="mdi:circle-small"></span>تصوير فوتوغرافي</span></li>
+                        <li><span class="text-xs text-stone-500 flex items-center gap-2"><span class="iconify text-xs text-amber-500/50" data-icon="mdi:circle-small"></span>إنتاج فيديو</span></li>
+                        <li><span class="text-xs text-stone-500 flex items-center gap-2"><span class="iconify text-xs text-amber-500/50" data-icon="mdi:circle-small"></span>تصوير جوي</span></li>
+                        <li><span class="text-xs text-stone-500 flex items-center gap-2"><span class="iconify text-xs text-amber-500/50" data-icon="mdi:circle-small"></span>مونتاج وتعديل</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-divider mb-6"></div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-stone-600">© 2025 استوديو الإبداع. جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-3">
+                    <a href="https://facebook.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-stone-500 hover:text-stone-300 hover:bg-white/10 transition-all text-sm">
+                        <span class="iconify" data-icon="mdi:facebook"></span>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-stone-500 hover:text-stone-300 hover:bg-white/10 transition-all text-sm">
+                        <span class="iconify" data-icon="mdi:instagram"></span>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-stone-500 hover:text-stone-300 hover:bg-white/10 transition-all text-sm">
+                        <span class="iconify" data-icon="ri:twitter-x-fill"></span>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-stone-500 hover:text-stone-300 hover:bg-white/10 transition-all text-sm">
+                        <span class="iconify" data-icon="mdi:youtube"></span>
+                    </a>
+                    <a href="https://wa.me/966551234567" target="_blank" rel="noopener" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-stone-500 hover:text-stone-300 hover:bg-white/10 transition-all text-sm">
+                        <span class="iconify" data-icon="mdi:whatsapp"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="absolute top-6 left-6 z-10 w-11 h-11 rounded-xl glass flex items-center justify-center text-stone-400 hover:text-white transition-all" id="lightboxClose">
+            <span class="iconify text-xl" data-icon="mdi:close"></span>
+        </button>
+        <img src="" alt="صورة مكبرة" id="lightboxImg">
+    </div>
+
+    <!-- Toast -->
+    <div class="toast glass text-stone-200" id="toast">
+        <div class="flex items-center gap-2">
+            <span class="iconify text-green-400" data-icon="mdi:check-circle"></span>
+            <span id="toastMsg">تم الإرسال بنجاح!</span>
+        </div>
+    </div>
+
+    <script>
+        // ========== Slider ==========
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('sliderDots');
+        const counter = document.getElementById('slideCounter');
+        const progressBar = document.getElementById('slideProgress');
+        const slideContent = document.getElementById('slideContent');
+        const slideTitle = document.getElementById('slideTitle');
+        const slideDesc = document.getElementById('slideDesc');
+
+        const slideData = [
+            { title: 'نلتقط اللحظات التي تبقى', desc: 'تصوير احترافي يروي قصتك بأجمل الإطارات وأعلى جودة', tag: 'عرض خاص' },
+            { title: 'إنتاج بصري يتحدث عنك', desc: 'فيديوهات إعلانية ومؤسسية تصنع فرقًا في عالمك', tag: 'إعلاني' },
+            { title: 'فن التصوير الجوي', desc: 'لقطات درون مذهلة تكشف جمال المناظر من زاوية مختلفة', tag: 'جديد' },
+            { title: 'بورتريه يعكس شخصيتك', desc: 'صور شخصية فنية تجسد أعماق الشخصية بلمسة إبداعية', tag: 'بورتريه' },
+            { title: 'تغطية فعاليات لا تُنسى', desc: 'نوثق كل تفصيل في مناسباتك بأحترافية عالية', tag: 'فعاليات' }
+        ];
+
+        let currentSlide = 0;
+        let slideInterval;
+        const SLIDE_DURATION = 5000;
+
+        // Create dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dotsContainer.children[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            dotsContainer.children[currentSlide].classList.add('active');
+            counter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+
+            // Update content
+            slideContent.style.animation = 'none';
+            slideContent.offsetHeight; // trigger reflow
+            slideContent.style.animation = 'slideIn 0.8s ease-out forwards';
+            slideTitle.textContent = slideData[currentSlide].title;
+            slideDesc.textContent = slideData[currentSlide].desc;
+            slideContent.querySelector('.tag-pill').textContent = slideData[currentSlide].tag;
+
+            resetProgress();
+        }
+
+        function nextSlide() {
+            goToSlide((currentSlide + 1) % slides.length);
+        }
+
+        function prevSlide() {
+            goToSlide((currentSlide - 1 + slides.length) % slides.length);
+        }
+
+        function resetProgress() {
+            clearInterval(slideInterval);
+            progressBar.style.transition = 'none';
+            progressBar.style.width = '0%';
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    progressBar.style.transition = `width ${SLIDE_DURATION}ms linear`;
+                    progressBar.style.width = '100%';
+                });
+            });
+            slideInterval = setInterval(nextSlide, SLIDE_DURATION);
+        }
+
+        document.getElementById('nextSlide').addEventListener('click', nextSlide);
+        document.getElementById('prevSlide').addEventListener('click', prevSlide);
+
+        // Play button (simulate video)
+        document.getElementById('playBtn').addEventListener('click', () => {
+            showToast('سيتم تحميل الفيديو قريبًا...');
+        });
+
+        // Start slider
+        resetProgress();
+
+        // ========== Mobile Menu ==========
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        document.getElementById('menuClose').addEventListener('click', closeMobileMenu);
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ========== Gallery Filter ==========
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.className = b.className.replace(/bg-amber-500\/20 text-amber-300 border-amber-500\/20/g, 'bg-white/5 text-stone-400 border-white/5');
+                });
+                btn.classList.add('active');
+                btn.className = btn.className.replace(/bg-white\/5 text-stone-400 border-white\/5/g, 'bg-amber-500/20 text-amber-300 border-amber-500/20');
+
+                const filter = btn.dataset.filter;
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = '';
+                        item.style.animation = 'fadeScale 0.5s ease forwards';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ========== Lightbox ==========
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.querySelector('img').src;
+                lightboxImg.src = imgSrc;
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        document.getElementById('lightboxClose').addEventListener('click', () => {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                lightbox.classList.remove('open');
+                closeMobileMenu();
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ========== Load More ==========
+        const loadMoreBtn = document.getElementById('loadMore');
+        const extraImages = [
+            { src: 'https://picsum.photos/seed/extra-1313/600/600.jpg', cat: 'portrait', label: 'بورتريه إبداعي' },
+            { src: 'https://picsum.photos/seed/extra-1414/600/600.jpg', cat: 'nature', label: 'منظر صباحي' },
+            { src: 'https://picsum.photos/seed/extra-1515/600/600.jpg', cat: 'event', label: 'حفل تخرج' },
+            { src: 'https://picsum.photos/seed/extra-1616/600/600.jpg', cat: 'product', label: 'منتج غذائي' },
+        ];
+        let loaded = false;
+
+        loadMoreBtn.addEventListener('click', () => {
+            if (loaded) {
+                showToast('تم عرض جميع الصور!');
+                return;
+            }
+            const grid = document.getElementById('galleryGrid');
+            extraImages.forEach((img, i) => {
+                const div = document.createElement('div');
+                div.className = 'gallery-item';
+                div.dataset.category = img.cat;
+                div.style.animation = `fadeScale 0.5s ${i * 0.1}s ease forwards`;
+                div.style.opacity = '0';
+                div.innerHTML = `
+                    <img src="${img.src}" alt="${img.label}" loading="lazy">
+                    <div class="overlay">
+                        <span class="iconify text-white text-2xl mb-2" data-icon="mdi:magnify-plus-outline"></span>
+                        <span class="text-white text-xs font-medium">${img.label}</span>
+                    </div>
+                `;
+                div.addEventListener('click', () => {
+                    lightboxImg.src = img.src;
+                    lightbox.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                });
+                grid.appendChild(div);
+            });
+            loaded = true;
+            loadMoreBtn.innerHTML = '<span class="iconify" data-icon="mdi:check-circle"></span> تم عرض الكل';
+            showToast('تم تحميل صور إضافية!');
+        });
+
+        // ========== Contact Form ==========
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('تم إرسال رسالتك بنجاح! سنتواصل معك قريبًا');
+            e.target.reset();
+        });
+
+        // ========== Toast ==========
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // ========== Scroll Reveal ==========
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ========== Counter Animation ==========
+        const counters = document.querySelectorAll('[data-count]');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count);
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            el.textContent = target.toLocaleString() + '+';
+                            clearInterval(timer);
+                        } else {
+                            el.textContent = Math.floor(current).toLocaleString();
+                        }
+                    }, 25);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(el => counterObserver.observe(el));
+
+        // ========== Smooth Scroll ==========
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ========== Navbar scroll effect ==========
+        let lastScroll = 0;
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+            if (currentScroll > 100) {
+                nav.style.transform = currentScroll > lastScroll ? 'translateY(-100%)' : 'translateY(0)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            nav.style.transition = 'transform 0.3s ease';
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
